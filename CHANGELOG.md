@@ -1,3 +1,26 @@
+## 18.0.0 (2026-12-23)
+> [!NOTE]
+> First stable release for **Angular 18**. This entry summarizes the changes since version `15.1.2`; the detail of the pre-release `18.0.0-next.0` is kept below.
+
+> [!IMPORTANT]
+> This version requires `ontimize-web-ngx` `18.0.0` or higher and contains breaking changes. Read the migration guide of the framework before updating from version 15:
+> 👉 [MIGRATION_GUIDE.md](https://github.com/OntimizeWeb/ontimize-web-ngx/blob/18.x.x/MIGRATION_GUIDE.md)
+
+### Features
+* **Angular 18**: Migration to Angular 18.2, Angular Material 18.2 and TypeScript 5.5 ([#195](https://github.com/OntimizeWeb/ontimize-web-ngx-gallery/pull/195), [#196](https://github.com/OntimizeWeb/ontimize-web-ngx-gallery/pull/196), [#197](https://github.com/OntimizeWeb/ontimize-web-ngx-gallery/pull/197))
+* **standalone**: `GalleryComponent`, `GalleryActionComponent`, `GalleryArrowsComponent`, `GalleryBulletsComponent`, `GalleryImageComponent`, `GalleryPreviewComponent`, `GalleryThumbnailsComponent` and `GalleryImageDirective` are now standalone. `OGalleryModule` is still the entry point of the library: it also registers the gesture configuration used by the swipe options (`HAMMER_GESTURE_CONFIG`, with pinch and rotate disabled).
+* **theming**: The `o-gallery-theme` mixin uses the CSS custom properties of the `ontimize-web-ngx` theme (`--o-bg-background`) instead of the Angular Material palette functions, so it follows the light and dark themes of the application. The `$theme` parameter is kept, so `@include o-gallery-theme($theme);` still works.
+* **icons**: The icons of the actions, the arrows and the download button are now `mat-icon` elements and use the icon font of the application. The `Material Icons` font is no longer forced in `.o-gallery-icon`.
+* **accessibility**:
+  * **o-gallery-bullets**: The bullets are buttons with an accessible name, and the active one is marked with `aria-current`.
+  * **o-gallery-image**: When the gallery opens the preview on click, the active image can be focused and opened with the Enter key.
+  * **o-gallery-preview**: The download link has an accessible name (`aria-label`) and is no longer hidden from assistive technologies.
+
+### Breaking Changes
+* **dependencies**: Angular 18.2, Node.js 20 or higher and `ontimize-web-ngx` 18.0.0 or higher are required.
+
+---
+
 ## 18.0.0-next.0 (2026-05-07)
 
 > [!NOTE]
