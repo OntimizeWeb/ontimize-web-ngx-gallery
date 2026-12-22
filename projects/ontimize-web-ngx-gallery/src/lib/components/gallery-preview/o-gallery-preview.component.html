@@ -10,7 +10,7 @@
         (onClick)="action.onClick($event, index)"></o-gallery-action>
     }
     @if (download && src) {
-      <a [href]="src" class="o-gallery-icon" aria-hidden="true" download>
+      <a [href]="src" class="o-gallery-icon" aria-label="Download" download>
         <mat-icon class="o-gallery-icon-content">{{ downloadIcon }}</mat-icon>
       </a>
     }
@@ -39,7 +39,8 @@
   (touchend)="mouseUpHandler($event)" (touchmove)="mouseMoveHandler($event)">
   <div class="o-gallery-preview-img-wrapper">
     @if (src && type === 'image') {
-      <img alt="previewImage" #previewImage class="o-gallery-preview-img o-gallery-center" [src]="src" (click)="$event.stopPropagation()"
+      <img alt="Preview" #previewImage class="o-gallery-preview-img o-gallery-center" [src]="src" (click)="$event.stopPropagation()"
+        (keydown.enter)="$event.stopPropagation()"
         (mouseenter)="imageMouseEnter()" (mouseleave)="imageMouseLeave()" (mousedown)="mouseDownHandler($event)" (touchstart)="mouseDownHandler($event)"
         [class.o-gallery-active]="!loading" [class.animation]="animation" [class.o-gallery-grab]="canDragOnZoom" [style.transform]="getTransform"
         [style.left]="positionLeft + 'px'" [style.top]="positionTop + 'px'"
@@ -57,6 +58,6 @@
     }
   </div>
   @if (showDescription && description) {
-    <div class="o-gallery-preview-text" [innerHTML]="description" (click)="$event.stopPropagation()"></div>
+    <div class="o-gallery-preview-text" [innerHTML]="description" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()"></div>
   }
 </div>

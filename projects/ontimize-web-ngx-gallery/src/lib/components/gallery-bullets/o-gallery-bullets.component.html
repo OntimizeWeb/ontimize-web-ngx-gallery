@@ -1,4 +1,4 @@
 @for (bullet of getBullets(); track $index; let i = $index) {
-  <div class="o-gallery-bullet" (click)="handleChange($event, i)"
-    [ngClass]="{ 'o-gallery-active': i == active }"></div>
+  <button type="button" class="o-gallery-bullet" (click)="handleChange($event, i)"
+    [ngClass]="{ 'o-gallery-active': i == active }" [attr.aria-label]="i + 1" [attr.aria-current]="i == active ? 'true' : null"></button>
 }
